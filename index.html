@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Sistem Informasi Pengumpulan Syarat Tesis">
+  <meta name="theme-color" content="#2F3185">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%232F3185'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(9 9) scale(1.25)'%3E%3Cpath stroke-width='2' d='M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <title>SIPENA Tesis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=f8f20ff40c">
+</head>
+<body data-tata="muat">
+
+  <!-- Layar awal, hilang begitu JavaScript siap -->
+  <div id="layarMuat" role="status"><span class="putar"></span><span>Memuat SIPENA Tesis…</span></div>
+
+  <!-- ===== MASUK ===== -->
+  <div id="tataMasuk" class="masuk">
+    <section class="masuk-merek">
+      <p class="masuk-inst"><i></i><span data-isi="namaInstitusi"></span></p>
+      <div class="masuk-tengah">
+        <span class="masuk-logo" data-logo></span>
+        <h1>SIPENA Tesis</h1>
+        <p>Pengumpulan syarat tesis, lebih mudah dan transparan</p>
+      </div>
+      <p class="masuk-kaki"><span>Sistem Informasi Pengumpulan Syarat Tesis</span><span data-isi="unit"></span></p>
+    </section>
+    <main class="masuk-isi"><div class="kartu masuk-kartu" id="kotakMasuk"></div></main>
+  </div>
+
+  <!-- ===== KEPALA MAHASISWA ===== -->
+  <header id="kepalaMhs">
+    <div class="kepala-dalam">
+      <span class="logo" data-logo></span>
+      <div class="merek"><b>SIPENA Tesis</b><small data-isi="namaInstitusi"></small></div>
+      <button class="tbl tbl-kepala nama-mhs" data-k="dataSaya" id="namaMhs"></button>
+      <button class="tbl tbl-kepala" data-k="tema" aria-label="Ganti tema gelap atau terang" data-ikon="tema"></button>
+      <button class="tbl tbl-kepala terang" data-k="keluar"><span data-ikon="keluar"></span><span class="sm-sembunyi">Keluar</span></button>
+    </div>
+    <nav id="navMhs" aria-label="Menu utama"></nav>
+  </header>
+
+  <!-- ===== MENU SAMPING STAF ===== -->
+  <aside id="samping" aria-label="Menu utama">
+    <div class="samping-merek"><span class="logo amber" data-logo></span><div class="merek"><b>SIPENA Tesis</b><small data-isi="namaInstitusi"></small></div></div>
+    <nav id="menu"></nav>
+    <div class="samping-kaki"><span id="gantiSamping"></span><button class="menu" data-k="keluar"><span data-ikon="keluar"></span>Keluar</button></div>
+  </aside>
+  <div id="tirai" data-k="tutupMenu"></div>
+
+  <div id="badan">
+    <header id="kepalaStaf">
+      <button class="tbl tbl-ikon lg-sembunyi" data-k="bukaMenu" aria-label="Buka menu" data-ikon="menu"></button>
+      <div id="judulHal"></div>
+      <span id="tandaSinkron" role="status"></span>
+      <button class="tbl tbl-ikon" data-k="tema" aria-label="Ganti tema gelap atau terang" data-ikon="tema"></button>
+      <div id="akunStaf"></div>
+      <button class="tbl tbl-polos md-sembunyi" data-k="keluar"><span data-ikon="keluar"></span>Keluar</button>
+    </header>
+    <!-- Semua halaman tinggal di sini; berpindah halaman hanya menampilkan/menyembunyikan -->
+    <main id="halaman" tabindex="-1"></main>
+  </div>
+
+  <dialog id="modal" aria-labelledby="modalJudul"></dialog>
+  <div id="roti" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js?v=fbefef6cb3"></script>
+</body>
+</html>
